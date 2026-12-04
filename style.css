@@ -1,0 +1,386 @@
+/* ===== STYLERACK – PASTEL LUXURY THEME ===== */
+:root {
+  --ivory: #FAF7F2;      /* page background   */
+  --blush: #EFD9D5;      /* hover / soft tint */
+  --rose: #C99A9A;       /* buttons, prices   */
+  --rose-dark: #B07D7D;  /* button hover      */
+  --lavender: #E8E1F0;   /* header, footer    */
+  --sage: #DCE5DC;       /* highlights        */
+  --cocoa: #55433F;      /* all text          */
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: var(--ivory);
+  color: var(--cocoa);
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  background: var(--lavender);
+  box-shadow: 0 2px 12px rgba(85, 67, 63, 0.08);
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--rose);
+}
+
+.header nav a {
+  color: var(--cocoa);
+  text-decoration: none;
+  margin-left: 22px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.header nav a:hover {
+  color: var(--rose-dark);
+}
+
+.badge {
+  background: var(--rose);
+  color: var(--white);
+  border-radius: 50%;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  padding: 70px 20px;
+  background: linear-gradient(135deg, var(--blush), var(--lavender), var(--sage));
+}
+
+.hero h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.6rem;
+}
+
+.hero p {
+  margin: 12px 0 25px;
+  font-size: 1.1rem;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 12px 32px;
+  background: var(--white);
+  color: var(--cocoa);
+  border: 2px solid var(--rose);
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+/* ===== MAIN LAYOUT (collection + cart) ===== */
+.container {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 30px;
+  padding: 40px 5%;
+}
+
+.section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  margin-bottom: 15px;
+}
+
+/* ===== FILTER BUTTONS ===== */
+.filters {
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  margin: 4px;
+  border: 1px solid var(--rose);
+  border-radius: 25px;
+  background: var(--white);
+  color: var(--cocoa);
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn:hover {
+  background: var(--blush);
+}
+
+.filter-btn.active {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+/* ===== PRODUCT GRID ===== */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 25px;
+}
+
+/* <figure> = product card */
+.card {
+  background: var(--white);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(85, 67, 63, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+/* HOVER EFFECT 1: card lifts and turns blush pink */
+.card:hover {
+  transform: translateY(-8px);
+  background: var(--blush);
+  box-shadow: 0 12px 25px rgba(201, 154, 154, 0.35);
+}
+
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;      /* keeps photos neat, no stretching */
+  display: block;
+  transition: transform 0.4s;
+}
+
+/* HOVER EFFECT 2: photo zooms in slightly */
+.card:hover img {
+  transform: scale(1.06);
+}
+
+figcaption {
+  padding: 15px;
+  text-align: center;
+}
+
+figcaption h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.price {
+  color: var(--rose-dark);
+  font-weight: bold;
+  font-size: 1.15rem;
+  margin: 8px 0 12px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: var(--rose);
+  color: var(--cocoa);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT 3: button darkens */
+.add-btn:hover {
+  background: var(--rose-dark);
+  color: var(--white);
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== CART ===== */
+.cart {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(85, 67, 63, 0.08);
+  border-top: 5px solid var(--rose);
+  height: fit-content;
+  position: sticky;
+  top: 90px;
+}
+
+.cart h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin-bottom: 15px;
+}
+
+#cart-items {
+  list-style: none;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+#cart-items li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--blush);
+}
+
+#cart-items li.empty {
+  justify-content: center;
+  color: #a08f8b;
+}
+
+.cart-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cart-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+.cart-info span {
+  font-size: 0.8rem;
+  color: #8a7672;
+}
+
+.remove-btn {
+  background: var(--blush);
+  color: var(--cocoa);
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.remove-btn:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+.total {
+  margin: 20px 0;
+  padding: 12px;
+  background: var(--sage);
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.cart-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-main,
+.btn-outline {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-main {
+  border: none;
+  background: var(--rose);
+  color: var(--cocoa);
+}
+
+.btn-main:hover {
+  background: var(--rose-dark);
+  color: var(--white);
+}
+
+.btn-outline {
+  border: 1px solid var(--rose);
+  background: var(--white);
+  color: var(--cocoa);
+}
+
+.btn-outline:hover {
+  background: var(--blush);
+}
+
+/* ===== TOAST POPUP ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--sage);
+  color: var(--cocoa);
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(85, 67, 63, 0.15);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--lavender);
+  font-size: 0.9rem;
+}
+
+/* ===== MOBILE / SMALL SCREENS ===== */
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .cart {
+    position: static;
+  }
+  .hero h2 {
+    font-size: 1.9rem;
+  }
+  .header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .header nav a {
+    margin: 0 10px;
+  }
+}
